@@ -1,41 +1,23 @@
-import os, requests
-from flask import Flask, request, jsonify
-
+from flask import Flask
 app = Flask(__name__)
 
-GROQ_KEY = os.environ.get("GROQ_KEY")
-WHATSAPP_TOKEN = os.environ.get("WHATSAPP_TOKEN")
-PHONE_ID = os.environ.get("PHONE_ID")
-VERIFY_TOKEN = "bogasto123"
-
-@app.route("/", methods=["GET"])
+@app.route('/')
 def home():
-    return "BOGASTO AGENT EN LIGNE"
+    return """
+    <html><head><meta name='viewport' content='width=device-width, initial-scale=1'>
+    <style>body{font-family:sans-serif;text-align:center;background:#0f172a;color:white;padding:20px}
+    .card{background:white;color:black;padding:20px;border-radius:15px;margin:15px}
+    .btn{display:block;background:#25D366;color:white;padding:15px;border-radius:10px;text-decoration:none;margin:10px;font-weight:bold}
+    .btn2{background:#2563eb}
+    </style></head><body>
+    <h1>🤖 BOGASTO AGENT</h1>
+    <p>✅ EN LIGNE - Bouaké, Côte d'Ivoire</p>
+    <div class='card'><h2>📊 Aujourd'hui</h2><p>Clients: 0 | Commandes: 0 | Revenu: 0 FCFA</p></div>
+    <a class='btn' href='https://wa.me/2250000000000'>💬 PARLER SUR WHATSAPP</a>
+    <a class='btn btn2' href='/'>🔄 ACTUALISER</a>
+    <p>BOGASTO - Ton Agent Intelligent</p>
+    </body></html>
+    """
 
-@app.route("/webhook", methods=["GET", "POST"])
-def webhook():
-    if request.method == "GET":
-        if request.args.get("hub.verify_token") == VERIFY_TOKEN:
-            return request.args.get("hub.challenge")
-        return "Erreur", 403
-    data = request.json
-    try:
-        msg = data["entry"][0]["changes"][0]["value"]["messages"][0]
-        from_id = msg["from"]
-        text = msg["text"]["body"]
-        # Appel Groq
-        r = requests.post("https://api.groq.com/openai/v1/chat/completions",
-            headers={"Authorization": f"Bearer {GROQ_KEY}"},
-            json={"model": "llama-3.3-70b-versatile",
-                  "messages": [{"role": "system", "content": "Tu es BOGASTO, vendeur d'applications GSM pour boutiques en Côte d'Ivoire. Tu vends l'application GSM CLIENTS PRO à 50000 FCFA. Tu es poli, tu parles simple, en français. Tu donnes le lien démo: https://bogasto-apps.github.io/GSM-CLIENTS-PRO/ et paiement Orange Money / Wave. Tu réponds court."},
-                               {"role": "user", "content": text}]})
-        reply = r.json()["choices"][0]["message"]["content"]
-        requests.post(f"https://graph.facebook.com/v21.0/{PHONE_ID}/messages",
-            headers={"Authorization": f"Bearer {WHATSAPP_TOKEN}"},
-            json={"messaging_product": "whatsapp", "to": from_id, "text": {"body": reply}})
-    except Exception as e:
-        print(e)
-    return "OK", 200
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=10000)
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=10000)
