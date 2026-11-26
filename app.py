@@ -16,8 +16,7 @@ def home():
     </style></head><body>
     <h1>🤖 BOGASTO</h1>
     <p>✅ EN LIGNE - Abidjan, Gonzagueville</p>
-    <p><b>Développeur Web & Mobile | Digital | GSM Info | TikTok</b></p>
-    <a class='social' href='https://www.tiktok.com/@bogasto'>🎵 TikTok</a>
+    <p><b>Développeur Web & Mobile | Digital | GSM Info</b></p>
     <a class='social' href='https://www.facebook.com/profile.php?id=61555035413022'>📘 Facebook</a>
     <a class='social' href='https://www.instagram.com/bogas_to'>📸 Instagram</a>
 
