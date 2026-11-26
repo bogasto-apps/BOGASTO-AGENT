@@ -12,8 +12,9 @@ def home():
     <h1>🤖 BOGASTO AGENT</h1>
     <p>✅ EN LIGNE - Abidjan, Gonzagueville</p>
     <div class='card'><h2>📊 Aujourd'hui</h2><p>Clients: 0 | Commandes: 0 | Revenu: 0 FCFA</p></div>
-    <a class='btn' href='https://wa.me/2250000000000'>💬 PARLER SUR WHATSAPP</a>
+    <a class='btn' href='https://wa.me/2250173970092?text=Bonjour%20BOGASTO%20!%20Je%20veux%20commander'>💬 PARLER SUR WHATSAPP</a>
     <p>BOGASTO - Ton Agent Intelligent</p>
+    <p>WhatsApp: +225 01 73 97 00 92</p>
     </body></html>
     """
 if __name__ == '__main__':
